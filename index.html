@@ -17,6 +17,9 @@ nav button{font-size:21px}button:hover{background:#e8e8e1}button:focus-visible,s
 .weekday{font-size:.73rem;color:#586057;padding:6px 0;font-weight:550}
 .day{display:grid;place-items:center;aspect-ratio:1;min-height:34px;border-radius:8px;font-variant-numeric:tabular-nums;font-size:.93rem}
 .done{background:#B8FF8C;color:#2E4023}.future{background:#B5FFF1;color:#2D403C}
+.postponed{background:#f1e0a8;color:#594800}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:5px 12px;list-style:none;margin:12px 0 0;padding:0;font-size:.72rem;color:#414741}
+.legend li{display:flex;align-items:center;gap:5px}.swatch{width:11px;height:11px;border:1px solid #0003;border-radius:3px}.swatch.unavailable,.swatch.unable,.swatch.done,.swatch.future,.swatch.postponed{flex:none}
 .unable{background:#FF8D71;color:#40231C}.unavailable{background:#545454;color:#FFFFFF}
 [aria-current=date]{outline:1px solid #687269;outline-offset:-1px}
 [hidden]{display:none!important}#owner{margin-top:14px;border-top:1px solid #d9d8d1;padding-top:12px;font-size:.85rem}
@@ -31,11 +34,13 @@ nav button{font-size:21px}button:hover{background:#e8e8e1}button:focus-visible,s
 <button id="next" type="button" aria-label="Next month">›</button>
 </nav>
 <div class="grid" id="days" aria-label="Days of the month"></div>
+<ul id="legend" class="legend" aria-label="Calendar legend"></ul>
 <section id="owner" hidden aria-label="Calendar editor">
 <label>Selected date <output id="selected">—</output></label>
 <label>Status <select id="status" disabled>
 <option value="">Plain</option>
 <option value="done">Lesson done</option>
+<option value="future">Upcoming lesson</option>
 <option value="postponed">Postponed</option>
 <option value="unable">Unable</option>
 <option value="unavailable">Day unavailable</option>
@@ -51,8 +56,16 @@ nav button{font-size:21px}button:hover{background:#e8e8e1}button:focus-visible,s
 const editor = document.querySelector('meta[name="local-editor"]') !== null && location.protocol === 'file:';
 const byId = id => document.getElementById(id);
 const statusLabels = new Map([
-  ['done','Lesson done'], ['postponed','Postponed'], ['unable','Unable'], ['unavailable','Day unavailable']
+  ['done','Lesson done'], ['future','Upcoming lesson'], ['postponed','Postponed'], ['unable','Unable'], ['unavailable','Day unavailable']
 ]);
+for(const [status,label] of statusLabels){
+  const item = document.createElement('li');
+  const swatch = document.createElement('span');
+  swatch.className = 'swatch '+status;
+  swatch.setAttribute('aria-hidden','true');
+  item.append(swatch, label);
+  byId('legend').append(item);
+}
 const weekdays = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const localDate = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Chisinau',year:'numeric',month:'2-digit',day:'2-digit'});
 const monthFormat = new Intl.DateTimeFormat('en',{month:'long',year:'numeric',timeZone:'UTC'});
