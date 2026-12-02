@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="ro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Calendar</title>
+<title>Calendarul lecțiilor</title>
 <style>
 :root{color-scheme:light;font-family:system-ui,sans-serif;background:#edece8;color:#292d29}
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:16px}
@@ -27,14 +27,14 @@ nav button{font-size:21px}button:hover{background:#e8e8e1}button:focus-visible,s
 </style>
 </head>
 <body>
-<main aria-label="Lesson calendar">
-<nav aria-label="Month navigation">
-<button id="prev" type="button" aria-label="Previous month">‹</button>
+<main aria-label="Calendarul lecțiilor">
+<nav aria-label="Navigare între luni">
+<button id="prev" type="button" aria-label="Luna precedentă">‹</button>
 <span id="month" aria-live="polite"></span>
-<button id="next" type="button" aria-label="Next month">›</button>
+<button id="next" type="button" aria-label="Luna următoare">›</button>
 </nav>
-<div class="grid" id="days" aria-label="Days of the month"></div>
-<ul id="legend" class="legend" aria-label="Calendar legend"></ul>
+<div class="grid" id="days" aria-label="Zilele lunii"></div>
+<ul id="legend" class="legend" aria-label="Legenda calendarului"></ul>
 <section id="owner" hidden aria-label="Calendar editor">
 <label>Selected date <output id="selected">—</output></label>
 <label>Status <select id="status" disabled>
@@ -66,10 +66,10 @@ for(const [status,label] of statusLabels){
   item.append(swatch, label);
   byId('legend').append(item);
 }
-const weekdays = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const weekdays = ['Lun','Mar','Mie','Joi','Vin','Sâm','Dum'];
 const localDate = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Chisinau',year:'numeric',month:'2-digit',day:'2-digit'});
-const monthFormat = new Intl.DateTimeFormat('en',{month:'long',year:'numeric',timeZone:'UTC'});
-const dayFormat = new Intl.DateTimeFormat('en',{dateStyle:'full',timeZone:'UTC'});
+const monthFormat = new Intl.DateTimeFormat('ro-MD',{month:'long',year:'numeric',timeZone:'UTC'});
+const dayFormat = new Intl.DateTimeFormat('ro-MD',{dateStyle:'full',timeZone:'UTC'});
 const todayParts = Object.fromEntries(localDate.formatToParts(new Date()).map(({type,value})=>[type,value]));
 const today = [todayParts.year,todayParts.month,todayParts.day].join('-');
 let month = new Date(today.slice(0,7)+'-01T00:00:00Z');
@@ -171,7 +171,7 @@ if(editor){
     if(!response.ok) throw Error('Calendar unavailable');
     return response.json();
   }).then(data=>{statuses=parseStatuses(data);render()}).catch(()=>{
-    byId('days').setAttribute('aria-label','Days of the month. Lesson statuses could not load.');
+    byId('days').setAttribute('aria-label','Zilele lunii. Starea lecțiilor nu a putut fi încărcată.');
   });
 }
 </script>
