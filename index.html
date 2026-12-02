@@ -9,7 +9,7 @@
 :root{color-scheme:light;font-family:system-ui,sans-serif;background:#edece8;color:#292d29}
 *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:16px}
 main{width:min(100%,440px);padding:clamp(12px,4vw,24px);background:#f9f8f5;border:1px solid #d9d8d1;border-radius:16px}
-nav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin-bottom:12px;text-align:center}
+nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin-bottom:12px;text-align:center}
 #month{font-size:1.1rem;font-weight:630}
 button{font:inherit;color:inherit;background:transparent;border:0;border-radius:8px;cursor:pointer;min-height:44px}
 nav button{font-size:21px}button:hover{background:#e8e8e1}button:focus-visible,select:focus-visible{outline:2px solid #507161;outline-offset:2px}
@@ -107,6 +107,14 @@ function render(){
       });
     }
     grid.append(cell);
+  }
+  const displayedDays = date.getTime() - month.getTime();
+  const occupied = offset + displayedDays / 86400000;
+  for(let i=occupied;i<42;i++){
+    const blank = document.createElement('span');
+    blank.className = 'day';
+    blank.setAttribute('aria-hidden','true');
+    grid.append(blank);
   }
 }
 function shift(amount){month.setUTCMonth(month.getUTCMonth()+amount);render()}
